@@ -81,8 +81,8 @@
   /* Grey poured concrete with seams and water stains (ss2 towers). */
   TEX.concrete = function (seed) {
     return canvasTex(64, function (g, s) {
-      g.fillStyle = '#83858a'; g.fillRect(0, 0, s, s);
-      g.fillStyle = '#717376';
+      g.fillStyle = '#9a9c9e'; g.fillRect(0, 0, s, s);
+      g.fillStyle = '#85878a';
       for (var y = 0; y < s; y += 16) g.fillRect(0, y, s, 1);
       for (var x = 0; x < s; x += 16) g.fillRect(x, 0, 1, s);
       g.fillStyle = 'rgba(48,50,52,0.55)';

@@ -44,11 +44,11 @@
 
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(74, 0.46, 0.4, 2400);
-  scene.add(new THREE.AmbientLight(0xffffff, 0.86));
-  var sun = new THREE.DirectionalLight(0xfff3dd, 0.32);
+  scene.add(new THREE.AmbientLight(0xffffff, 1.0));
+  var sun = new THREE.DirectionalLight(0xfff3dd, 0.24);
   sun.position.set(120, 260, 90);
   scene.add(sun);
-  var fill = new THREE.DirectionalLight(0x9fd0ff, 0.16);
+  var fill = new THREE.DirectionalLight(0x9fd0ff, 0.12);
   fill.position.set(-160, 80, -140);
   scene.add(fill);
 
