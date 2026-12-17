@@ -637,6 +637,7 @@
 
   function onPointerDown(e) {
     if (state !== 'run') return;
+    if (input.active) return;
     if (e.target.closest && e.target.closest('button')) return;
     if (e.clientX > W * 0.52) return;
     input.dragId = e.pointerId;
@@ -662,10 +663,13 @@
     input.x = 0; input.y = 0;
     setJoyVisual(0, 0);
   }
-  elPlay.addEventListener('pointerdown', onPointerDown);
-  elPlay.addEventListener('pointermove', onPointerMove);
-  elPlay.addEventListener('pointerup', onPointerUp);
-  elPlay.addEventListener('pointercancel', onPointerUp);
+  /* #play is pointer-events:none so the HUD never blocks the 3D canvas, which also means a
+     real drag lands on the canvas and never reaches #play. Listening on the document in the
+     capture phase keeps the "drag anywhere on the left half" control working. */
+  document.addEventListener('pointerdown', onPointerDown, true);
+  document.addEventListener('pointermove', onPointerMove, true);
+  document.addEventListener('pointerup', onPointerUp, true);
+  document.addEventListener('pointercancel', onPointerUp, true);
 
   window.addEventListener('keydown', function (e) {
     var k = e.key;
