@@ -527,7 +527,7 @@
     }
     var nose = new THREE.Mesh(new THREE.LatheGeometry(prof, 12), darkMat);
     nose.rotation.x = Math.PI / 2;
-    nose.position.z = 2.38;
+    nose.position.z = 2.46;
     g.add(nose);
 
     /* red tip dot */

@@ -43,7 +43,7 @@
   renderer.autoClear = true;
 
   scene = new THREE.Scene();
-  camera = new THREE.PerspectiveCamera(74, 0.46, 0.4, 2400);
+  camera = new THREE.PerspectiveCamera(74, 0.46, 1.0, 2200);
   scene.add(new THREE.AmbientLight(0xffffff, 1.0));
   var sun = new THREE.DirectionalLight(0xfff3dd, 0.24);
   sun.position.set(120, 260, 90);
@@ -1663,6 +1663,15 @@
       return out;
     },
     errors: function () { return window.__dfErrors || []; },
+    hideKids: function (list) {
+      missile.children.forEach(function (c, i) { c.visible = list.indexOf(i) >= 0; });
+      return missile.children.length;
+    },
+    childInfo: function () {
+      return missile.children.map(function (c, i) {
+        return [i, c.type, c.geometry ? c.geometry.type : null, c.material ? (c.material.color ? c.material.color.getHexString() : 'tex') : null, c.visible];
+      });
+    },
     paintParts: function () {
       var cols = [0xff0000, 0x00ff00, 0x0000ff, 0xffff00, 0xff00ff, 0x00ffff, 0xffffff];
       missile.children.forEach(function (c, i) {
